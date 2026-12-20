@@ -1,3 +1,9 @@
+# [7.1.0](https://github.com/netbull/CoreBundle/compare/v7.0.11...v7.1.0) (2026-12-20)
+
+### Features
+
+* ReactSelectType, an entity reference as the option of a React select ([5390914](https://github.com/netbull/CoreBundle/commit/539091409dd93f9380db8ebd60eb7724681c0ec2))
+
 ## [7.0.11](https://github.com/netbull/CoreBundle/compare/v7.0.10...v7.0.11) (2026-06-11)
 
 
