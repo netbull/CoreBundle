@@ -26,6 +26,12 @@ services:
     NetBull\CoreBundle\Form\Type\PointType:
         tags: ['form.type']
 
+    # The transformer comes from netbull/hashids-bundle. Without that bundle the type is
+    # given none, and says what it needs when a form uses it.
+    NetBull\CoreBundle\Form\Type\ReactSelectType:
+        arguments: ['@doctrine.orm.entity_manager', '@?NetBull\HashidsBundle\Form\DataTransformer\HashToIdTransformer']
+        tags: ['form.type']
+
     NetBull\CoreBundle\Form\Type\Select2Type:
         arguments: ['@doctrine.orm.entity_manager', '@router', '@parameter_bag']
         tags: ['form.type']

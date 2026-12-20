@@ -159,6 +159,7 @@ query parameters inside a GET filter form.
 | `AjaxType` | `DynamicType` + remote search: generates an endpoint URL from a route, emits Select2 AJAX data attributes |
 | `Select2Type` | `AjaxType` + full Select2 config (`allow_clear`, `delay`, `language`, `cache`, `tags`) |
 | `EntityHiddenType` | Entity reference in a hidden input (id ↔ entity via model transformer) |
+| `ReactSelectType` | Entity reference submitted as the `{ value, label }` option of a React select, `value` being the hash of the id; `multiple` takes a list of options. Needs `netbull/hashids-bundle` |
 | `AutoCollectionType` | Core `CollectionType` rendered with a `data-prototype` + "Add new" button widget |
 | `UnorderedCollectionType` | Collection keyed/matched by an identifier property instead of array position |
 | `CompoundRangeType` | min/max integer pair stored as a `"min-max"` string |
@@ -202,6 +203,36 @@ $builder->add('phone', PhoneNumberType::class, [
     'preferred_country_choices' => ['BG'],
 ]);
 ```
+
+`ReactSelectType` takes the option a React select holds,
+`{ "value": "<hash of the id>", "label": "..." }`, and gives the form the entity. The hash is
+turned into the id by the `HashToIdTransformer` of `netbull/hashids-bundle` (7.2 or later),
+which has to be installed:
+
+```php
+$builder
+    ->add('application', ReactSelectType::class, [
+        'class' => Application::class,
+        'choice_label' => 'name',   // a property path or a closure; default: the entity as text
+        // only what this query finds can be taken
+        'query_builder' => fn (ApplicationRepository $repository) => $repository->ofCompanyQuery($company),
+    ])
+    ->add('groups', ReactSelectType::class, [
+        'class' => Group::class,
+        'choice_label' => 'name',
+        'multiple' => true,         // a list of options
+    ]);
+```
+
+- The form shows an entity as its option, with the hash of the id as `value`. The `label` of
+  a submitted option, and any other key of it, is ignored.
+- An emptied select (`null`) clears the field, also with `submit($data, false)`.
+- An option that stands for no entity, or for one `query_builder` does not find, makes the
+  field invalid with its `invalid_message`. In a list, the error is the option's own.
+- A `value` that is not a hash is taken for the id itself, unless `netbull_hashids.strict` is
+  on: then it makes the field invalid.
+- With `choice_value` another property than `id` is the value of an option. It is shown and
+  taken as it is, nothing is hashed, and `netbull/hashids-bundle` is not needed.
 
 ## Doctrine utilities
 

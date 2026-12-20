@@ -52,12 +52,14 @@
   "require-dev": {
     "friendsofphp/php-cs-fixer": "^3.64",
     "itamair/geophp": "^1.12",
+    "netbull/hashids-bundle": "^7.2",
     "phpstan/phpstan": "^2.0",
     "phpunit/phpunit": "^12",
     "tecnickcom/tcpdf": "^6.11"
   },
   "suggest": {
     "itamair/geophp": "Required by the spatial DBAL types (geometry, linestring, multilinestring, multipolygon)",
+    "netbull/hashids-bundle": "Required by ReactSelectType (7.2 or later): its HashToIdTransformer turns the hashes of the options into ids",
     "tecnickcom/tcpdf": "Required by the PrintLabels utility (PDF label sheets)"
   },
   "autoload": {
